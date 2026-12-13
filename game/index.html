@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinder Banner Tactics</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="banner-mark" aria-hidden="true"></div>
+      <div>
+        <h1>CINDER BANNER TACTICS</h1>
+        <p id="mission-line">Mission 1 · Ember Ford</p>
+      </div>
+    </div>
+    <div id="objective-box">
+      <span id="objective-label">OBJECTIVE</span>
+      <span id="objective-text">Defeat the raiding force</span>
+    </div>
+    <div id="round-box">
+      <span id="phase-pill">PLAYER PHASE</span>
+      <span id="round-text">Round 1</span>
+      <span id="foes-text">Foes 7</span>
+    </div>
+  </header>
+
+  <main id="layout">
+    <section id="board-panel">
+      <canvas id="board" width="768" height="576"></canvas>
+      <div id="phase-banner" class="hidden"></div>
+      <div id="end-screen" class="hidden"></div>
+      <div id="help-screen" class="hidden"></div>
+      <div id="board-hint">Click a blue unit · blue tiles = move · red tiles = attack range · hover a foe for the damage preview</div>
+    </section>
+
+    <aside id="sidebar">
+      <section class="card" id="turn-card">
+        <h2>TURN ORDER <span id="turn-note">by speed</span></h2>
+        <ol id="turn-order"></ol>
+      </section>
+
+      <section class="card" id="unit-card">
+        <h2 id="unit-name">No unit selected</h2>
+        <p id="unit-stats">Select one of your five banner-bearers.</p>
+        <p id="unit-ability"></p>
+        <div id="action-row">
+          <button id="ability-btn" type="button" disabled>Ability</button>
+          <button id="wait-btn" type="button" disabled>Wait</button>
+          <button id="undo-btn" type="button" disabled>Undo move</button>
+        </div>
+      </section>
+
+      <section class="card" id="preview-card">
+        <h2>DAMAGE PREVIEW</h2>
+        <div id="preview-body">Hover or tap a foe inside red range to see hit, damage, terrain and counterattack before you commit.</div>
+      </section>
+
+      <section class="card" id="log-card">
+        <h2>BATTLE LOG</h2>
+        <ul id="battle-log"></ul>
+      </section>
+
+      <div id="controls-row">
+        <button id="end-turn-btn" type="button">End Turn ⏎</button>
+        <button id="help-btn" type="button">Help H</button>
+        <button id="mute-btn" type="button">Sound M</button>
+        <button id="restart-btn" type="button">Restart</button>
+      </div>
+    </aside>
+  </main>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
